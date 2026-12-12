@@ -800,7 +800,7 @@ private:
     cudaEvent_t df_fork_ = nullptr;
     cudaEvent_t df_join_[2] = {};
     // [sel_long_][T]: bank 1 is either STRATA_SELECT_LONG (scores and top-k) or the optional
-    // Ada split top-k with ordinary scores. Without either mode only bank 0 is captured.
+    // adaptive split top-k with ordinary scores. Without either mode only bank 0 is captured.
     // (per window size T = 1..kVerifyLongT: a solo window is at most 8 rows (16 with --lookup-max-t), but a merge window of a wide batch is not)
     cudaGraphExec_t exec_[2][strata::kernels::kVerifyLongT + 1] = {};
     const strata::spec::TreePlan* active_tree_ = nullptr;

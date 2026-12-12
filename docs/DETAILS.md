@@ -1367,10 +1367,12 @@ Options that change answers stay separate: `STRATA_SELECT_SIMT=1|2`, `STRATA_PA_
 (Q2_0 pack, 7.5 card only), `STRATA_PF_FUSED_Q2N=1` (the native Q2_0 pack's prompt experts on sm_80+, below) and
 `STRATA_BF16_TC=1` with `STRATA_XN_F16`.
 
-### Adaptive split top-k on Ada (sm_89, opt-in)
+### Adaptive split top-k on Ada and 68-SM Ampere (opt-in)
 
-On a single-stage Qwen4 CUDA verifier (`q4_lite`), set `STRATA_TOPK_SPLIT_AT=49152` to try split top-k when a decode
-window ends at or beyond 49,152 context cells (`pos0 + T`). Linear windows of 1–16 rows can use a second graph.
+On a single-stage Qwen4 CUDA verifier (`q4_lite`), set `STRATA_TOPK_SPLIT_AT` to try split top-k when a decode
+window ends at or beyond that many context cells (`pos0 + T`). Example thresholds are 49,152 for Ada (`sm_89`)
+and 65,536 for an RTX 3080 with 68 SMs (`sm_86`). Other Ampere configurations keep the existing path.
+Linear windows of 1–16 rows can use a second graph.
 Shorter contexts, wider windows, tree verification, batch graphs and loop adapters keep their existing paths.
 The split kernels support capacities from 16,384 to 1,048,576 index blocks.
 
